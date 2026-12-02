@@ -6,7 +6,7 @@
     <title>Новогодний корпоратив — Анкета гостя</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-burgundy: #3a0f18;
@@ -83,22 +83,44 @@
             margin-bottom: 30px;
         }
 
-        h1 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 58px;
-            font-weight: 400;
-            color: var(--cream);
-            line-height: 0.92;
-            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-            padding: 4px 0;
+        .top-hero {
+            max-width: 540px;
+            margin: 0 auto 18px;
         }
 
         .header-brand {
-            margin-top: 12px;
-            font-weight: 700;
-            font-size: 17px;
-            letter-spacing: 3px;
-            color: var(--gold);
+            margin-bottom: 14px;
+            font-weight: 800;
+            font-size: 32px;
+            letter-spacing: 6px;
+            color: var(--gold-bright);
+            text-shadow: 0 2px 16px rgba(216, 184, 120, 0.25);
+        }
+
+        .hero-img-wrap {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-img-wrap img {
+            display: block;
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            max-height: 220px;
+            object-fit: contain;
+        }
+
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 56px;
+            font-weight: 400;
+            color: var(--cream);
+            line-height: 0.94;
+            text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+            margin-top: 14px;
+            padding: 4px 0;
         }
 
         .intro-text {
@@ -219,8 +241,10 @@
             body { padding: 14px 10px; }
             .invite-frame { padding: 7px; }
             .invite-inner { padding: 26px 16px 22px; }
-            h1 { font-size: 42px; }
-            .header-brand { font-size: 15px; letter-spacing: 2.5px; }
+            .top-hero { max-width: 100%; margin-bottom: 14px; }
+            .hero-img-wrap img { max-height: 165px; }
+            .header-brand { font-size: 24px; letter-spacing: 4px; margin-bottom: 10px; }
+            h1 { font-size: 42px; margin-top: 10px; }
             textarea { min-height: 58px; padding: 11px 12px; }
             input[type="text"] { padding: 11px 12px; }
         }
@@ -237,8 +261,14 @@
     <div class="invite-inner">
         <div id="form-wrapper">
             <header>
+                <div class="top-hero">
+                    <div class="header-brand">2ГИС</div>
+                    <div class="hero-img-wrap">
+                        <img src="2gis-banner.png" alt="2ГИС">
+                    </div>
+                </div>
+
                 <h1>Новогодний<br>корпоратив</h1>
-                <div class="header-brand">2ГИС</div>
                 <p class="intro-text">Заполните короткую анкету гостя, чтобы наш вечер прошел по высшему разряду.</p>
             </header>
 
