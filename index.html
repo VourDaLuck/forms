@@ -6,7 +6,7 @@
     <title>Новогодний корпоратив — Анкета гостя</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-burgundy: #3a0f18;
@@ -83,44 +83,6 @@
             margin-bottom: 30px;
         }
 
-        .studio-top {
-            font-family: 'Cinzel', serif;
-            font-size: 13px;
-            letter-spacing: 5px;
-            color: var(--cream);
-            text-transform: uppercase;
-            margin-bottom: 6px;
-        }
-
-        .studio-sub {
-            font-size: 10px;
-            letter-spacing: 3.5px;
-            color: var(--gold);
-            text-transform: uppercase;
-            margin-bottom: 14px;
-        }
-
-        /* Детализированная ар-деко эмблема */
-        .emblem-wrap {
-            width: 100%;
-            max-width: 440px;
-            margin: 0 auto 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        .deco-arc {
-            width: 100%;
-            height: auto;
-            display: block;
-            overflow: visible;
-        }
-
-        .deco-arc-bottom {
-            transform: scaleY(-1);
-        }
-
         h1 {
             font-family: 'Great Vibes', cursive;
             font-size: 58px;
@@ -128,13 +90,19 @@
             color: var(--cream);
             line-height: 0.92;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-            margin: 8px 0 6px;
-            position: relative;
-            z-index: 2;
+            padding: 4px 0;
+        }
+
+        .header-brand {
+            margin-top: 12px;
+            font-weight: 700;
+            font-size: 17px;
+            letter-spacing: 3px;
+            color: var(--gold);
         }
 
         .intro-text {
-            margin-top: 14px;
+            margin-top: 16px;
             font-size: 14px;
             line-height: 1.6;
             color: var(--cream-muted);
@@ -219,15 +187,6 @@
             transform: none;
         }
 
-        .footer-brand {
-            text-align: center;
-            margin-top: 28px;
-            font-weight: 700;
-            font-size: 16px;
-            letter-spacing: 2px;
-            color: var(--gold);
-        }
-
         .success-screen {
             display: none;
             text-align: center;
@@ -244,276 +203,4 @@
 
         .success-screen p {
             color: var(--cream-muted);
-            font-size: 15px;
-            line-height: 1.6;
-        }
-
-        .error-msg {
-            color: #ff9999;
-            font-size: 13px;
-            margin-top: 12px;
-            text-align: center;
-            display: none;
-        }
-
-        @media (max-width: 768px) {
-            body { padding: 14px 10px; }
-            .invite-frame { padding: 7px; }
-            .invite-inner { padding: 26px 16px 22px; }
-            .emblem-wrap { max-width: 310px; }
-            h1 { font-size: 42px; margin: 6px 0 4px; }
-            .studio-top { font-size: 11px; letter-spacing: 3px; }
-            textarea { min-height: 58px; padding: 11px 12px; }
-            input[type="text"] { padding: 11px 12px; }
-        }
-    </style>
-</head>
-<body>
-
-<div class="invite-frame">
-    <div class="corner corner-tl"></div>
-    <div class="corner corner-tr"></div>
-    <div class="corner corner-bl"></div>
-    <div class="corner corner-br"></div>
-
-    <div class="invite-inner">
-        <div id="form-wrapper">
-            <header>
-                <div class="studio-top">Columbia Pictures</div>
-                <div class="studio-sub">не представляет</div>
-
-                <div class="emblem-wrap">
-                    <!-- Верхняя арка ар-деко -->
-                    <svg class="deco-arc" id="arc-top" viewBox="0 0 440 135" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
-
-                    <h1>Новогодний<br>корпоратив</h1>
-
-                    <!-- Нижняя зеркальная арка ар-деко -->
-                    <svg class="deco-arc deco-arc-bottom" id="arc-bottom" viewBox="0 0 440 135" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
-                </div>
-
-                <p class="intro-text">Заполните короткую анкету гостя, чтобы наш вечер прошел по высшему разряду.</p>
-            </header>
-
-            <form id="party-form">
-                <input type="hidden" name="access_key" value="2bc865d6-32e3-4a76-8c85-3922b181ff98">
-                <input type="hidden" name="subject" id="email-subject" value="Новая анкета на корпоратив">
-                <input type="hidden" name="from_name" value="Новогодний корпоратив">
-
-                <div class="form-group">
-                    <label for="fio">Ваше ФИО <span>*</span></label>
-                    <input type="text" id="fio" name="ФИО" required enterkeyhint="next" autocomplete="name" placeholder="Иванов Иван Иванович">
-                </div>
-
-                <div class="form-group">
-                    <label for="q1">1. Какие напитки вы предпочитаете на вечере? <span>*</span></label>
-                    <textarea id="q1" name="1. Предпочтения по напиткам" rows="1" required enterkeyhint="next" placeholder="Например: игристое, сухое красное, виски или безалкогольные напитки"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="q2">2. Есть ли аллергия или ограничения в еде? <span>*</span></label>
-                    <textarea id="q2" name="2. Аллергии и ограничения в еде" rows="1" required enterkeyhint="next" placeholder="Например: ограничений нет / аллергия на цитрусовые"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="q3">3. Какой трек обязательно должен прозвучать на танцполе? <span>*</span></label>
-                    <textarea id="q3" name="3. Трек на танцпол" rows="1" required enterkeyhint="next" placeholder="Исполнитель и название композиции"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="q4">4. Ваше главное достижение или рабочий мем этого года? <span>*</span></label>
-                    <textarea id="q4" name="4. Достижение или мем года" rows="1" required enterkeyhint="next" placeholder="Пару слов для праздничной программы"></textarea>
-                </div>
-
-                <div class="form-group">
-                    <label for="q5">5. Пожелание коллегам на грядущий год: <span>*</span></label>
-                    <textarea id="q5" name="5. Пожелание коллегам" rows="1" required enterkeyhint="done" placeholder="Теплые слова или тост"></textarea>
-                </div>
-
-                <button type="submit" id="submit-btn">Отправить анкету</button>
-                <div class="error-msg" id="error-msg">Заполните все поля и проверьте соединение с интернетом.</div>
-            </form>
-        </div>
-
-        <div class="success-screen" id="success-screen">
-            <div class="studio-sub">Принято</div>
-            <h2 id="thank-you-title">Спасибо!</h2>
-            <p>Ваша анкета успешно отправлена.<br>До встречи на празднике!</p>
-        </div>
-
-        <div class="footer-brand">2ГИС</div>
-    </div>
-</div>
-
-<script>
-    // Отрисовка точной ар-деко арки как на пригласительном
-    function buildArtDecoArc() {
-        const cx = 220;
-        const baseY = 128;
-        const gold = '#d8b878';
-        let svg = '';
-
-        // 1. Внешний веер лучей (чередование длинных и коротких с точками)
-        const totalRays = 36;
-        const startDeg = -168;
-        const endDeg = -12;
-        for (let i = 0; i <= totalRays; i++) {
-            const deg = startDeg + (endDeg - startDeg) * (i / totalRays);
-            const rad = deg * Math.PI / 180;
-            const isMajor = i % 2 === 0;
-            const rInner = 86;
-            const rOuter = isMajor ? 124 : 112;
-
-            const x1 = cx + rInner * Math.cos(rad);
-            const y1 = baseY + rInner * Math.sin(rad);
-            const x2 = cx + rOuter * Math.cos(rad);
-            const y2 = baseY + rOuter * Math.sin(rad);
-
-            if (y1 <= baseY && y2 <= baseY) {
-                svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gold}" stroke-width="${isMajor ? '1.3' : '1'}" />`;
-                if (!isMajor) {
-                    const rx = cx + (rOuter + 4.5) * Math.cos(rad);
-                    const ry = baseY + (rOuter + 4.5) * Math.sin(rad);
-                    svg += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="1.2" fill="${gold}" />`;
-                }
-            }
-        }
-
-        // 2. Двойная внешняя дуга и кольцо с радиальными зубчиками
-        svg += `<path d="M ${cx - 82} ${baseY} A 82 82 0 0 1 ${cx + 82} ${baseY}" stroke="${gold}" stroke-width="1.6" />`;
-        svg += `<path d="M ${cx - 78} ${baseY} A 78 78 0 0 1 ${cx + 78} ${baseY}" stroke="${gold}" stroke-width="1" />`;
-        svg += `<path d="M ${cx - 69} ${baseY} A 69 69 0 0 1 ${cx + 69} ${baseY}" stroke="${gold}" stroke-width="1.2" />`;
-
-        const ticksCount = 46;
-        for (let i = 1; i < ticksCount; i++) {
-            const deg = -176 + (172 * (i / ticksCount));
-            const rad = deg * Math.PI / 180;
-            const x1 = cx + 69 * Math.cos(rad);
-            const y1 = baseY + 69 * Math.sin(rad);
-            const x2 = cx + 78 * Math.cos(rad);
-            const y2 = baseY + 78 * Math.sin(rad);
-            svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gold}" stroke-width="1" />`;
-        }
-
-        // 3. Центральный медальон со звездочкой и две звездочки по бокам
-        const medY = baseY - 56;
-        svg += `<circle cx="${cx}" cy="${medY}" r="9.5" stroke="${gold}" stroke-width="1.2" />`;
-        for (let a = 0; a < 180; a += 45) {
-            const r = a * Math.PI / 180;
-            const dx = 6.5 * Math.cos(r);
-            const dy = 6.5 * Math.sin(r);
-            svg += `<line x1="${(cx - dx).toFixed(1)}" y1="${(medY - dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(medY + dy).toFixed(1)}" stroke="${gold}" stroke-width="1" />`;
-        }
-
-        // Боковые 4-лучевые звезды
-        [-22, 22].forEach(offsetX => {
-            const sx = cx + offsetX;
-            const sy = baseY - 53;
-            svg += `<path d="M ${sx} ${sy - 5} Q ${sx} ${sy} ${sx + 5} ${sy} Q ${sx} ${sy} ${sx} ${sy + 5} Q ${sx} ${sy} ${sx - 5} ${sy} Q ${sx} ${sy} ${sx} ${sy - 5} Z" stroke="${gold}" stroke-width="1" fill="none" />`;
-        });
-
-        // 4. Внутренний пояс с орнаментом XXXXXXX
-        const bandTopY = baseY - 43;
-        const bandBotY = baseY - 26;
-        const halfTop = Math.sqrt(65 * 65 - 43 * 43); // ~48.7
-        const halfBot = Math.sqrt(65 * 65 - 26 * 26); // ~59.5
-
-        svg += `<path d="M ${cx - 65} ${baseY} A 65 65 0 0 1 ${cx + 65} ${baseY}" stroke="${gold}" stroke-width="1.2" />`;
-        svg += `<line x1="${(cx - halfTop).toFixed(1)}" y1="${bandTopY}" x2="${(cx + halfTop).toFixed(1)}" y2="${bandTopY}" stroke="${gold}" stroke-width="1.2" />`;
-        svg += `<line x1="${(cx - halfBot).toFixed(1)}" y1="${bandBotY}" x2="${(cx + halfBot).toFixed(1)}" y2="${bandBotY}" stroke="${gold}" stroke-width="1.2" />`;
-
-        // Перекрестия внутри пояса
-        const cols = 8;
-        const step = (halfBot * 2) / cols;
-        for (let i = 0; i < cols; i++) {
-            const lx = cx - halfBot + i * step;
-            const rx = lx + step;
-            svg += `<line x1="${lx.toFixed(1)}" y1="${bandBotY}" x2="${rx.toFixed(1)}" y2="${bandTopY}" stroke="${gold}" stroke-width="1" />`;
-            svg += `<line x1="${lx.toFixed(1)}" y1="${bandTopY}" x2="${rx.toFixed(1)}" y2="${bandBotY}" stroke="${gold}" stroke-width="1" />`;
-        }
-
-        // 5. Нижняя горизонтальная перекладина с колечками на концах
-        svg += `<line x1="28" y1="${baseY}" x2="412" y2="${baseY}" stroke="${gold}" stroke-width="1.6" />`;
-        svg += `<circle cx="24" cy="${baseY}" r="3.5" stroke="${gold}" stroke-width="1.5" />`;
-        svg += `<circle cx="416" cy="${baseY}" r="3.5" stroke="${gold}" stroke-width="1.5" />`;
-
-        return svg;
-    }
-
-    const arcMarkup = buildArtDecoArc();
-    document.getElementById('arc-top').innerHTML = arcMarkup;
-    document.getElementById('arc-bottom').innerHTML = arcMarkup;
-
-    // Логика формы и авторасширение полей
-    const form = document.getElementById('party-form');
-    const fioInput = document.getElementById('fio');
-    const subjectInput = document.getElementById('email-subject');
-    const submitBtn = document.getElementById('submit-btn');
-    const errorMsg = document.getElementById('error-msg');
-    const formWrapper = document.getElementById('form-wrapper');
-    const successScreen = document.getElementById('success-screen');
-    const thankYouTitle = document.getElementById('thank-you-title');
-
-    const textareas = Array.from(form.querySelectorAll('textarea'));
-    function autoResize(el) {
-        el.style.height = 'auto';
-        el.style.height = `${el.scrollHeight}px`;
-    }
-    textareas.forEach(ta => {
-        autoResize(ta);
-        ta.addEventListener('input', () => autoResize(ta));
-    });
-
-    form.addEventListener('submit', async function(e) {
-        e.preventDefault();
-        errorMsg.style.display = 'none';
-
-        const inputsAndAreas = Array.from(form.querySelectorAll('input[type="text"], textarea'));
-        const hasEmptyField = inputsAndAreas.some(el => el.value.trim() === '');
-
-        if (hasEmptyField) {
-            errorMsg.textContent = 'Пожалуйста, заполните все поля анкеты перед отправкой.';
-            errorMsg.style.display = 'block';
-            return;
-        }
-
-        const fioValue = fioInput.value.trim();
-        subjectInput.value = `Анкета на корпоратив: ${fioValue}`;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправляем...';
-
-        const formData = new FormData(form);
-        const object = Object.fromEntries(formData);
-        const json = JSON.stringify(object);
-
-        try {
-            const response = await fetch('https://api.web3forms.com/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: json
-            });
-
-            const result = await response.json();
-
-            if (response.status === 200) {
-                thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
-                formWrapper.style.display = 'none';
-                successScreen.style.display = 'block';
-            } else {
-                throw new Error(result.message || 'Ошибка отправки');
-            }
-        } catch (error) {
-            errorMsg.textContent = 'Не удалось отправить анкету. Проверьте соединение и попробуйте снова.';
-            errorMsg.style.display = 'block';
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Отправить анкету';
-        }
-    });
-</script>
-
-</body>
-</html>
+            font-size
