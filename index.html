@@ -97,32 +97,40 @@
             letter-spacing: 3.5px;
             color: var(--gold);
             text-transform: uppercase;
-            margin-bottom: 18px;
+            margin-bottom: 14px;
         }
 
-        .deco-sun {
-            width: 240px;
-            height: 56px;
-            margin: 0 auto -8px;
-            display: block;
+        /* Детализированная ар-деко эмблема */
+        .emblem-wrap {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
-        .deco-sun-bottom {
-            width: 240px;
-            height: 56px;
-            margin: -6px auto 14px;
+        .deco-arc {
+            width: 100%;
+            height: auto;
             display: block;
-            transform: rotate(180deg);
+            overflow: visible;
+        }
+
+        .deco-arc-bottom {
+            transform: scaleY(-1);
         }
 
         h1 {
             font-family: 'Great Vibes', cursive;
-            font-size: 56px;
+            font-size: 58px;
             font-weight: 400;
             color: var(--cream);
-            line-height: 0.95;
+            line-height: 0.92;
             text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
-            padding: 4px 0;
+            margin: 8px 0 6px;
+            position: relative;
+            z-index: 2;
         }
 
         .intro-text {
@@ -252,9 +260,9 @@
             body { padding: 14px 10px; }
             .invite-frame { padding: 7px; }
             .invite-inner { padding: 26px 16px 22px; }
-            h1 { font-size: 42px; }
+            .emblem-wrap { max-width: 310px; }
+            h1 { font-size: 42px; margin: 6px 0 4px; }
             .studio-top { font-size: 11px; letter-spacing: 3px; }
-            .deco-sun, .deco-sun-bottom { width: 200px; height: 48px; }
             textarea { min-height: 58px; padding: 11px 12px; }
             input[type="text"] { padding: 11px 12px; }
         }
@@ -274,37 +282,15 @@
                 <div class="studio-top">Columbia Pictures</div>
                 <div class="studio-sub">не представляет</div>
 
-                <svg class="deco-sun" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="10" y1="52" x2="230" y2="52" stroke="#d8b878" stroke-width="1.2"/>
-                    <circle cx="10" cy="52" r="2.5" stroke="#d8b878" stroke-width="1.2"/>
-                    <circle cx="230" cy="52" r="2.5" stroke="#d8b878" stroke-width="1.2"/>
-                    <path d="M55 52 A65 65 0 0 1 185 52" stroke="#d8b878" stroke-width="1.2"/>
-                    <path d="M68 52 A52 52 0 0 1 172 52" stroke="#d8b878" stroke-width="1" stroke-dasharray="2 3"/>
-                    <path d="M85 52 L102 36 L120 52 L138 36 L155 52" stroke="#d8b878" stroke-width="1"/>
-                    <circle cx="120" cy="22" r="7" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="120" y1="2" x2="120" y2="11" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="92" y1="7" x2="97" y2="15" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="148" y1="7" x2="143" y2="15" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="68" y1="20" x2="76" y2="26" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="172" y1="20" x2="164" y2="26" stroke="#d8b878" stroke-width="1"/>
-                </svg>
+                <div class="emblem-wrap">
+                    <!-- Верхняя арка ар-деко -->
+                    <svg class="deco-arc" id="arc-top" viewBox="0 0 440 135" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
 
-                <h1>Новогодний<br>корпоратив</h1>
+                    <h1>Новогодний<br>корпоратив</h1>
 
-                <svg class="deco-sun-bottom" viewBox="0 0 240 56" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <line x1="10" y1="52" x2="230" y2="52" stroke="#d8b878" stroke-width="1.2"/>
-                    <circle cx="10" cy="52" r="2.5" stroke="#d8b878" stroke-width="1.2"/>
-                    <circle cx="230" cy="52" r="2.5" stroke="#d8b878" stroke-width="1.2"/>
-                    <path d="M55 52 A65 65 0 0 1 185 52" stroke="#d8b878" stroke-width="1.2"/>
-                    <path d="M68 52 A52 52 0 0 1 172 52" stroke="#d8b878" stroke-width="1" stroke-dasharray="2 3"/>
-                    <path d="M85 52 L102 36 L120 52 L138 36 L155 52" stroke="#d8b878" stroke-width="1"/>
-                    <circle cx="120" cy="22" r="7" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="120" y1="2" x2="120" y2="11" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="92" y1="7" x2="97" y2="15" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="148" y1="7" x2="143" y2="15" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="68" y1="20" x2="76" y2="26" stroke="#d8b878" stroke-width="1"/>
-                    <line x1="172" y1="20" x2="164" y2="26" stroke="#d8b878" stroke-width="1"/>
-                </svg>
+                    <!-- Нижняя зеркальная арка ар-деко -->
+                    <svg class="deco-arc deco-arc-bottom" id="arc-bottom" viewBox="0 0 440 135" fill="none" xmlns="http://www.w3.org/2000/svg"></svg>
+                </div>
 
                 <p class="intro-text">Заполните короткую анкету гостя, чтобы наш вечер прошел по высшему разряду.</p>
             </header>
@@ -360,6 +346,105 @@
 </div>
 
 <script>
+    // Отрисовка точной ар-деко арки как на пригласительном
+    function buildArtDecoArc() {
+        const cx = 220;
+        const baseY = 128;
+        const gold = '#d8b878';
+        let svg = '';
+
+        // 1. Внешний веер лучей (чередование длинных и коротких с точками)
+        const totalRays = 36;
+        const startDeg = -168;
+        const endDeg = -12;
+        for (let i = 0; i <= totalRays; i++) {
+            const deg = startDeg + (endDeg - startDeg) * (i / totalRays);
+            const rad = deg * Math.PI / 180;
+            const isMajor = i % 2 === 0;
+            const rInner = 86;
+            const rOuter = isMajor ? 124 : 112;
+
+            const x1 = cx + rInner * Math.cos(rad);
+            const y1 = baseY + rInner * Math.sin(rad);
+            const x2 = cx + rOuter * Math.cos(rad);
+            const y2 = baseY + rOuter * Math.sin(rad);
+
+            if (y1 <= baseY && y2 <= baseY) {
+                svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gold}" stroke-width="${isMajor ? '1.3' : '1'}" />`;
+                if (!isMajor) {
+                    const rx = cx + (rOuter + 4.5) * Math.cos(rad);
+                    const ry = baseY + (rOuter + 4.5) * Math.sin(rad);
+                    svg += `<circle cx="${rx.toFixed(1)}" cy="${ry.toFixed(1)}" r="1.2" fill="${gold}" />`;
+                }
+            }
+        }
+
+        // 2. Двойная внешняя дуга и кольцо с радиальными зубчиками
+        svg += `<path d="M ${cx - 82} ${baseY} A 82 82 0 0 1 ${cx + 82} ${baseY}" stroke="${gold}" stroke-width="1.6" />`;
+        svg += `<path d="M ${cx - 78} ${baseY} A 78 78 0 0 1 ${cx + 78} ${baseY}" stroke="${gold}" stroke-width="1" />`;
+        svg += `<path d="M ${cx - 69} ${baseY} A 69 69 0 0 1 ${cx + 69} ${baseY}" stroke="${gold}" stroke-width="1.2" />`;
+
+        const ticksCount = 46;
+        for (let i = 1; i < ticksCount; i++) {
+            const deg = -176 + (172 * (i / ticksCount));
+            const rad = deg * Math.PI / 180;
+            const x1 = cx + 69 * Math.cos(rad);
+            const y1 = baseY + 69 * Math.sin(rad);
+            const x2 = cx + 78 * Math.cos(rad);
+            const y2 = baseY + 78 * Math.sin(rad);
+            svg += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${gold}" stroke-width="1" />`;
+        }
+
+        // 3. Центральный медальон со звездочкой и две звездочки по бокам
+        const medY = baseY - 56;
+        svg += `<circle cx="${cx}" cy="${medY}" r="9.5" stroke="${gold}" stroke-width="1.2" />`;
+        for (let a = 0; a < 180; a += 45) {
+            const r = a * Math.PI / 180;
+            const dx = 6.5 * Math.cos(r);
+            const dy = 6.5 * Math.sin(r);
+            svg += `<line x1="${(cx - dx).toFixed(1)}" y1="${(medY - dy).toFixed(1)}" x2="${(cx + dx).toFixed(1)}" y2="${(medY + dy).toFixed(1)}" stroke="${gold}" stroke-width="1" />`;
+        }
+
+        // Боковые 4-лучевые звезды
+        [-22, 22].forEach(offsetX => {
+            const sx = cx + offsetX;
+            const sy = baseY - 53;
+            svg += `<path d="M ${sx} ${sy - 5} Q ${sx} ${sy} ${sx + 5} ${sy} Q ${sx} ${sy} ${sx} ${sy + 5} Q ${sx} ${sy} ${sx - 5} ${sy} Q ${sx} ${sy} ${sx} ${sy - 5} Z" stroke="${gold}" stroke-width="1" fill="none" />`;
+        });
+
+        // 4. Внутренний пояс с орнаментом XXXXXXX
+        const bandTopY = baseY - 43;
+        const bandBotY = baseY - 26;
+        const halfTop = Math.sqrt(65 * 65 - 43 * 43); // ~48.7
+        const halfBot = Math.sqrt(65 * 65 - 26 * 26); // ~59.5
+
+        svg += `<path d="M ${cx - 65} ${baseY} A 65 65 0 0 1 ${cx + 65} ${baseY}" stroke="${gold}" stroke-width="1.2" />`;
+        svg += `<line x1="${(cx - halfTop).toFixed(1)}" y1="${bandTopY}" x2="${(cx + halfTop).toFixed(1)}" y2="${bandTopY}" stroke="${gold}" stroke-width="1.2" />`;
+        svg += `<line x1="${(cx - halfBot).toFixed(1)}" y1="${bandBotY}" x2="${(cx + halfBot).toFixed(1)}" y2="${bandBotY}" stroke="${gold}" stroke-width="1.2" />`;
+
+        // Перекрестия внутри пояса
+        const cols = 8;
+        const step = (halfBot * 2) / cols;
+        for (let i = 0; i < cols; i++) {
+            const lx = cx - halfBot + i * step;
+            const rx = lx + step;
+            svg += `<line x1="${lx.toFixed(1)}" y1="${bandBotY}" x2="${rx.toFixed(1)}" y2="${bandTopY}" stroke="${gold}" stroke-width="1" />`;
+            svg += `<line x1="${lx.toFixed(1)}" y1="${bandTopY}" x2="${rx.toFixed(1)}" y2="${bandBotY}" stroke="${gold}" stroke-width="1" />`;
+        }
+
+        // 5. Нижняя горизонтальная перекладина с колечками на концах
+        svg += `<line x1="28" y1="${baseY}" x2="412" y2="${baseY}" stroke="${gold}" stroke-width="1.6" />`;
+        svg += `<circle cx="24" cy="${baseY}" r="3.5" stroke="${gold}" stroke-width="1.5" />`;
+        svg += `<circle cx="416" cy="${baseY}" r="3.5" stroke="${gold}" stroke-width="1.5" />`;
+
+        return svg;
+    }
+
+    const arcMarkup = buildArtDecoArc();
+    document.getElementById('arc-top').innerHTML = arcMarkup;
+    document.getElementById('arc-bottom').innerHTML = arcMarkup;
+
+    // Логика формы и авторасширение полей
     const form = document.getElementById('party-form');
     const fioInput = document.getElementById('fio');
     const subjectInput = document.getElementById('email-subject');
@@ -369,7 +454,6 @@
     const successScreen = document.getElementById('success-screen');
     const thankYouTitle = document.getElementById('thank-you-title');
 
-    // Автоматическое расширение всех текстовых полей по высоте содержимого
     const textareas = Array.from(form.querySelectorAll('textarea'));
     function autoResize(el) {
         el.style.height = 'auto';
