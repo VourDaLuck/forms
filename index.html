@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
     <title>Новогодний корпоратив — Анкета гостя</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,7 +138,7 @@
 
         label {
             display: block;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 500;
             color: var(--gold-bright);
             margin-bottom: 8px;
@@ -155,16 +155,19 @@
             background: var(--input-bg);
             border: 1px solid var(--gold-dim);
             border-radius: 2px;
-            padding: 12px 14px;
+            padding: 13px 14px;
             color: var(--cream);
             font-family: 'Montserrat', sans-serif;
-            font-size: 14px;
+            font-size: 16px;
+            line-height: 1.4;
             transition: border-color 0.25s, box-shadow 0.25s;
+            -webkit-appearance: none;
         }
 
         input[type="text"]::placeholder,
         textarea::placeholder {
             color: rgba(248, 241, 229, 0.35);
+            font-size: 14px;
         }
 
         input[type="text"]:focus,
@@ -175,7 +178,7 @@
         }
 
         textarea {
-            min-height: 80px;
+            min-height: 76px;
             resize: vertical;
         }
 
@@ -310,32 +313,32 @@
 
                 <div class="form-group">
                     <label for="fio">Ваше ФИО <span>*</span></label>
-                    <input type="text" id="fio" name="ФИО" required placeholder="Иванов Иван Иванович">
+                    <input type="text" id="fio" name="ФИО" required enterkeyhint="next" autocomplete="name" placeholder="Иванов Иван Иванович">
                 </div>
 
                 <div class="form-group">
                     <label for="q1">1. Какие напитки вы предпочитаете на вечере? <span>*</span></label>
-                    <textarea id="q1" name="1. Предпочтения по напиткам" required placeholder="Например: игристое, сухое красное, виски или безалкогольные напитки"></textarea>
+                    <textarea id="q1" name="1. Предпочтения по напиткам" required enterkeyhint="next" placeholder="Например: игристое, сухое красное, виски или безалкогольные напитки"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="q2">2. Есть ли аллергия или ограничения в еде? <span>*</span></label>
-                    <textarea id="q2" name="2. Аллергии и ограничения в еде" required placeholder="Например: ограничений нет / аллергия на цитрусовые"></textarea>
+                    <textarea id="q2" name="2. Аллергии и ограничения в еде" required enterkeyhint="next" placeholder="Например: ограничений нет / аллергия на цитрусовые"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="q3">3. Какой трек обязательно должен прозвучать на танцполе? <span>*</span></label>
-                    <textarea id="q3" name="3. Трек на танцпол" required placeholder="Исполнитель и название композиции"></textarea>
+                    <textarea id="q3" name="3. Трек на танцпол" required enterkeyhint="next" placeholder="Исполнитель и название композиции"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="q4">4. Ваше главное достижение или рабочий мем этого года? <span>*</span></label>
-                    <textarea id="q4" name="4. Достижение или мем года" required placeholder="Пару слов для праздничной программы"></textarea>
+                    <textarea id="q4" name="4. Достижение или мем года" required enterkeyhint="next" placeholder="Пару слов для праздничной программы"></textarea>
                 </div>
 
                 <div class="form-group">
                     <label for="q5">5. Пожелание коллегам на грядущий год: <span>*</span></label>
-                    <textarea id="q5" name="5. Пожелание коллегам" required placeholder="Теплые слова или тост"></textarea>
+                    <textarea id="q5" name="5. Пожелание коллегам" required enterkeyhint="done" placeholder="Теплые слова или тост"></textarea>
                 </div>
 
                 <button type="submit" id="submit-btn">Отправить анкету</button>
