@@ -33,12 +33,13 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 28px 14px;
+            padding: 28px 16px;
+            overflow-x: hidden;
         }
 
         .invite-frame {
             width: 100%;
-            max-width: 660px;
+            max-width: 1120px;
             background: linear-gradient(180deg, #49141f 0%, #370d16 100%);
             border: 1.5px solid var(--gold);
             padding: 10px;
@@ -48,7 +49,7 @@
 
         .invite-inner {
             border: 1px solid var(--gold-dim);
-            padding: 38px 34px 32px;
+            padding: 42px 56px 36px;
             position: relative;
         }
 
@@ -79,7 +80,7 @@
 
         header {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 30px;
         }
 
         .studio-top {
@@ -109,14 +110,14 @@
         .deco-sun-bottom {
             width: 240px;
             height: 56px;
-            margin: -6px auto 18px;
+            margin: -6px auto 14px;
             display: block;
             transform: rotate(180deg);
         }
 
         h1 {
             font-family: 'Great Vibes', cursive;
-            font-size: 54px;
+            font-size: 56px;
             font-weight: 400;
             color: var(--cream);
             line-height: 0.95;
@@ -124,36 +125,8 @@
             padding: 4px 0;
         }
 
-        .event-meta {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 18px;
-            margin: 18px auto 14px;
-            padding: 10px 0;
-            border-top: 1px solid var(--gold-dim);
-            border-bottom: 1px solid var(--gold-dim);
-            max-width: 440px;
-            font-size: 13px;
-            letter-spacing: 1.5px;
-            color: var(--gold-bright);
-        }
-
-        .event-meta .date-big {
-            font-family: 'Cinzel', serif;
-            font-size: 24px;
-            font-weight: 700;
-            color: var(--cream);
-        }
-
-        .event-place {
-            font-size: 12px;
-            color: var(--cream-muted);
-            letter-spacing: 1px;
-        }
-
         .intro-text {
-            margin-top: 20px;
+            margin-top: 14px;
             font-size: 14px;
             line-height: 1.6;
             color: var(--cream-muted);
@@ -271,11 +244,13 @@
             display: none;
         }
 
-        @media (max-width: 500px) {
-            .invite-inner { padding: 28px 18px 24px; }
+        @media (max-width: 768px) {
+            body { padding: 14px 10px; }
+            .invite-frame { padding: 7px; }
+            .invite-inner { padding: 26px 16px 22px; }
             h1 { font-size: 42px; }
             .studio-top { font-size: 11px; letter-spacing: 3px; }
-            .event-meta { gap: 10px; font-size: 11px; }
+            .deco-sun, .deco-sun-bottom { width: 200px; height: 48px; }
         }
     </style>
 </head>
@@ -325,13 +300,6 @@
                     <line x1="172" y1="20" x2="164" y2="26" stroke="#d8b878" stroke-width="1"/>
                 </svg>
 
-                <div class="event-meta">
-                    <span>12:30</span>
-                    <span class="date-big">29</span>
-                    <span>ДЕКАБРЯ</span>
-                </div>
-                <div class="event-place">QUEEN • ул. Ахматовская, 3</div>
-
                 <p class="intro-text">Заполните короткую анкету гостя, чтобы наш вечер прошел по высшему разряду.</p>
             </header>
 
@@ -351,34 +319,34 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="q2">2. Есть ли аллергия или ограничения в еде?</label>
-                    <textarea id="q2" name="2. Аллергии и ограничения в еде" placeholder="Если ограничений нет — можно оставить пустым"></textarea>
+                    <label for="q2">2. Есть ли аллергия или ограничения в еде? <span>*</span></label>
+                    <textarea id="q2" name="2. Аллергии и ограничения в еде" required placeholder="Например: ограничений нет / аллергия на цитрусовые"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="q3">3. Какой трек обязательно должен прозвучать на танцполе?</label>
-                    <textarea id="q3" name="3. Трек на танцпол" placeholder="Исполнитель и название композиции"></textarea>
+                    <label for="q3">3. Какой трек обязательно должен прозвучать на танцполе? <span>*</span></label>
+                    <textarea id="q3" name="3. Трек на танцпол" required placeholder="Исполнитель и название композиции"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="q4">4. Ваше главное достижение или рабочий мем этого года?</label>
-                    <textarea id="q4" name="4. Достижение или мем года" placeholder="Пару слов для праздничной программы"></textarea>
+                    <label for="q4">4. Ваше главное достижение или рабочий мем этого года? <span>*</span></label>
+                    <textarea id="q4" name="4. Достижение или мем года" required placeholder="Пару слов для праздничной программы"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="q5">5. Пожелание коллегам на грядущий год:</label>
-                    <textarea id="q5" name="5. Пожелание коллегам" placeholder="Теплые слова или тост"></textarea>
+                    <label for="q5">5. Пожелание коллегам на грядущий год: <span>*</span></label>
+                    <textarea id="q5" name="5. Пожелание коллегам" required placeholder="Теплые слова или тост"></textarea>
                 </div>
 
                 <button type="submit" id="submit-btn">Отправить анкету</button>
-                <div class="error-msg" id="error-msg">Не удалось отправить анкету. Проверьте соединение и попробуйте снова.</div>
+                <div class="error-msg" id="error-msg">Заполните все поля и проверьте соединение с интернетом.</div>
             </form>
         </div>
 
         <div class="success-screen" id="success-screen">
             <div class="studio-sub">Принято</div>
             <h2 id="thank-you-title">Спасибо!</h2>
-            <p>Ваша анкета успешно отправлена.<br>Ждем вас 29 декабря в 12:30 в QUEEN.<br>Дресс-код: Вечерний / Коктейльный.</p>
+            <p>Ваша анкета успешно отправлена.<br>До встречи на празднике!</p>
         </div>
 
         <div class="footer-brand">2ГИС</div>
@@ -398,6 +366,15 @@
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
         errorMsg.style.display = 'none';
+
+        const inputsAndAreas = Array.from(form.querySelectorAll('input[type="text"], textarea'));
+        const hasEmptyField = inputsAndAreas.some(el => el.value.trim() === '');
+
+        if (hasEmptyField) {
+            errorMsg.textContent = 'Пожалуйста, заполните все поля анкеты перед отправкой.';
+            errorMsg.style.display = 'block';
+            return;
+        }
 
         const fioValue = fioInput.value.trim();
         subjectInput.value = `Анкета на корпоратив: ${fioValue}`;
@@ -429,6 +406,7 @@
                 throw new Error(result.message || 'Ошибка отправки');
             }
         } catch (error) {
+            errorMsg.textContent = 'Не удалось отправить анкету. Проверьте соединение и попробуйте снова.';
             errorMsg.style.display = 'block';
             submitBtn.disabled = false;
             submitBtn.textContent = 'Отправить анкету';
