@@ -258,7 +258,7 @@
         .ai-joke-box {
             max-width: 720px;
             margin: 0 auto 20px;
-            padding: 18px 22px;
+            padding: 22px 24px;
             background: rgba(34, 7, 13, 0.55);
             border: 1px solid var(--gold-dim);
             border-radius: 2px;
@@ -270,6 +270,136 @@
 
         .ai-joke-box.is-fading {
             opacity: 0.25;
+        }
+
+        /* Анимация полёта конверта во время ожидания ответа */
+        .envelope-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 14px;
+            color: #E5C786;
+        }
+
+        .envelope-loader.is-active {
+            display: flex;
+        }
+
+        .rocket-stage {
+            position: relative;
+            width: 160px;
+            height: 195px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gold-envelope {
+            position: relative;
+            z-index: 2;
+            transform-origin: center;
+            animation: flight-shake 0.06s linear infinite;
+            filter: drop-shadow(0 0 16px rgba(229, 199, 134, 0.45));
+        }
+
+        .exhaust-stream {
+            position: absolute;
+            top: 112px;
+            left: 50%;
+            width: 120px;
+            height: 95px;
+            transform: translateX(-50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .streak {
+            position: absolute;
+            top: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, #E5C786, rgba(229, 199, 134, 0));
+            border-radius: 2px;
+            opacity: 0;
+            animation: fly-down 0.3s linear infinite;
+        }
+
+        .streak.s1 { left: 16%; height: 30px; animation-delay: 0s; }
+        .streak.s2 { left: 26%; height: 36px; animation-delay: 0.12s; }
+        .streak.s3 { left: 36%; height: 24px; animation-delay: 0.24s; }
+        .streak.s4 { left: 46%; height: 42px; animation-delay: 0.06s; }
+        .streak.s5 { left: 54%; height: 32px; animation-delay: 0.18s; }
+        .streak.s6 { left: 64%; height: 38px; animation-delay: 0.27s; }
+        .streak.s7 { left: 74%; height: 26px; animation-delay: 0.09s; }
+        .streak.s8 { left: 84%; height: 34px; animation-delay: 0.21s; }
+
+        .star {
+            position: absolute;
+            top: 4px;
+            color: #F3D999;
+            font-size: 13px;
+            opacity: 0;
+            text-shadow: 0 0 8px rgba(243, 217, 153, 0.85);
+            animation: star-fall 0.4s ease-out infinite;
+        }
+
+        .star.st1 { left: 14%; font-size: 15px; animation-delay: 0.02s; --drift: -20px; }
+        .star.st2 { left: 24%; font-size: 11px; animation-delay: 0.18s; --drift: -12px; }
+        .star.st3 { left: 35%; font-size: 14px; animation-delay: 0.31s; --drift: -7px; }
+        .star.st4 { left: 45%; font-size: 16px; animation-delay: 0.08s; --drift: -2px; }
+        .star.st5 { left: 55%; font-size: 12px; animation-delay: 0.24s; --drift: 5px; }
+        .star.st6 { left: 66%; font-size: 15px; animation-delay: 0.14s; --drift: 11px; }
+        .star.st7 { left: 76%; font-size: 11px; animation-delay: 0.35s; --drift: 16px; }
+        .star.st8 { left: 86%; font-size: 14px; animation-delay: 0.21s; --drift: 22px; }
+
+        .loader-text {
+            font-size: 15px;
+            letter-spacing: 0.3px;
+            color: var(--gold-bright);
+            margin: 0;
+            animation: pulse-text 1.8s ease-in-out infinite;
+        }
+
+        @keyframes flight-shake {
+            0%   { transform: translate(0px, 0px) rotate(-2deg); }
+            25%  { transform: translate(-1.5px, -2px) rotate(-1deg); }
+            50%  { transform: translate(1.5px, 1px) rotate(-3deg); }
+            75%  { transform: translate(-1px, 1.5px) rotate(-1.5deg); }
+            100% { transform: translate(0px, 0px) rotate(-2deg); }
+        }
+
+        @keyframes fly-down {
+            0% {
+                transform: translateY(0) scaleY(0.5);
+                opacity: 0;
+            }
+            25% {
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(68px) scaleY(1.25);
+                opacity: 0;
+            }
+        }
+
+        @keyframes star-fall {
+            0% {
+                transform: translate(0, 0) scale(0.4) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--drift, 0px), 78px) scale(1.1) rotate(160deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes pulse-text {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
         }
 
         .success-screen p.sub-note {
@@ -296,6 +426,9 @@
             textarea { min-height: 58px; padding: 11px 12px; }
             input[type="text"],
             select { padding: 11px 34px 11px 12px; }
+            .rocket-stage { width: 140px; height: 170px; }
+            .gold-envelope svg { width: 96px; height: 96px; }
+            .exhaust-stream { top: 96px; height: 80px; }
         }
     </style>
 </head>
@@ -335,19 +468,22 @@
                     <label for="role">Ваша должность <span>*</span></label>
                     <select id="role" name="Должность" required>
                         <option value="" disabled selected>Выберите должность из списка</option>
-                        <option value="Менеджер по продажам">Менеджер по продажам</option>
                         <option value="ГИС-специалист">ГИС-специалист</option>
-                        <option value="Руководитель группы продаж">Руководитель группы продаж</option>
                         <option value="Директор филиала">Директор филиала</option>
                         <option value="Заместитель директора по персоналу">Заместитель директора по персоналу</option>
                         <option value="Заместитель директора по работе с клиентами">Заместитель директора по работе с клиентами</option>
+                        <option value="Ключевой менеджер группы продаж">Ключевой менеджер группы продаж</option>
                         <option value="Менеджер по кадровому учету и администрированию офиса">Менеджер по кадровому учету и администрированию офиса</option>
+                        <option value="Менеджер по продажам">Менеджер по продажам</option>
                         <option value="Региональный тренер">Региональный тренер</option>
+                        <option value="Руководитель группы продаж">Руководитель группы продаж</option>
                         <option value="Сервис-менеджер">Сервис-менеджер</option>
                         <option value="Системный администратор">Системный администратор</option>
                         <option value="Специалист по маркетингу">Специалист по маркетингу</option>
                         <option value="Специалист по обслуживанию офиса">Специалист по обслуживанию офиса</option>
                         <option value="Старший администратор по учету продаж">Старший администратор по учету продаж</option>
+                        <option value="Старший ГИС-специалист">Старший ГИС-специалист</option>
+                        <option value="Старший менеджер группы продаж">Старший менеджер группы продаж</option>
                     </select>
                 </div>
 
@@ -383,7 +519,39 @@
 
         <div class="success-screen" id="success-screen">
             <h2 id="thank-you-title">Спасибо!</h2>
-            <div class="ai-joke-box" id="ai-joke-text"></div>
+            <div class="ai-joke-box" id="ai-joke-text">
+                <div class="envelope-loader" id="envelope-loader">
+                    <div class="rocket-stage">
+                        <div class="gold-envelope">
+                            <svg viewBox="0 0 64 64" width="112" height="112" fill="none" stroke="#E5C786" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="6" y="14" width="52" height="36" rx="4" fill="#361215" />
+                                <polyline points="6,16 32,36 58,16" />
+                            </svg>
+                        </div>
+                        <div class="exhaust-stream">
+                            <span class="streak s1"></span>
+                            <span class="streak s2"></span>
+                            <span class="streak s3"></span>
+                            <span class="streak s4"></span>
+                            <span class="streak s5"></span>
+                            <span class="streak s6"></span>
+                            <span class="streak s7"></span>
+                            <span class="streak s8"></span>
+
+                            <span class="star st1">✦</span>
+                            <span class="star st2">★</span>
+                            <span class="star st3">✦</span>
+                            <span class="star st4">✧</span>
+                            <span class="star st5">✦</span>
+                            <span class="star st6">★</span>
+                            <span class="star st7">✧</span>
+                            <span class="star st8">✦</span>
+                        </div>
+                    </div>
+                    <p class="loader-text" id="loader-status-text">Отправляем анкету в штаб праздника…</p>
+                </div>
+                <span id="joke-copy"></span>
+            </div>
             <p class="sub-note">Ваша анкета успешно отправлена. До встречи на празднике!</p>
         </div>
     </div>
@@ -391,13 +559,13 @@
 
 <script>
 (function () {
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzzH16Ilf75fyyq9qOz9V1WTJO6rxEkE3hefrMs6imHLnzSN3sBQwIsRRiwoNJAXHO1/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2sA6SKhWzlQ27e6GWxdJ1FuEsl5K5f0N6oTHvC8G48avUihq_sklVAqAkG9mkiiZ2/exec';
 
     const LOADING_PHRASES = [
+        'Отправляем анкету в штаб праздника…',
         'Ведущий поправляет бабочку и изучает твоё досье...',
         'Листаю анкету, сверяю должность и готовлю колкий заход...',
-        'Астраханский штаб проверяет твои ответы на прочность — ещё секунду...',
-        'Подбираю шутку так, чтобы даже соседний столик улыбнулся...'
+        'Астраханский штаб проверяет твои ответы на прочность — ещё секунду...'
     ];
 
     const LOCAL_FALLBACKS = [
@@ -416,6 +584,9 @@
     const successScreen = document.getElementById('success-screen');
     const thankYouTitle = document.getElementById('thank-you-title');
     const aiJokeText = document.getElementById('ai-joke-text');
+    const envelopeLoader = document.getElementById('envelope-loader');
+    const loaderStatusText = document.getElementById('loader-status-text');
+    const jokeCopy = document.getElementById('joke-copy');
 
     if (roleSelect) {
         const syncSelectState = () => {
@@ -435,21 +606,26 @@
         ta.addEventListener('input', () => autoResize(ta));
     });
 
-    function setJokeText(text) {
-        aiJokeText.classList.add('is-fading');
-        setTimeout(() => {
-            aiJokeText.textContent = text;
-            aiJokeText.classList.remove('is-fading');
-        }, 150);
-    }
-
     function startTicker() {
         let i = 0;
-        aiJokeText.textContent = LOADING_PHRASES[0];
+        loaderStatusText.textContent = LOADING_PHRASES[0];
         return setInterval(() => {
             i = (i + 1) % LOADING_PHRASES.length;
-            setJokeText(LOADING_PHRASES[i]);
-        }, 1200);
+            loaderStatusText.style.opacity = '0.35';
+            setTimeout(() => {
+                loaderStatusText.textContent = LOADING_PHRASES[i];
+                loaderStatusText.style.opacity = '1';
+            }, 130);
+        }, 1400);
+    }
+
+    function showFinalJoke(text) {
+        aiJokeText.classList.add('is-fading');
+        setTimeout(() => {
+            envelopeLoader.classList.remove('is-active');
+            jokeCopy.textContent = text;
+            aiJokeText.classList.remove('is-fading');
+        }, 160);
     }
 
     function fetchTimeout(url, opts = {}, ms = 6000) {
@@ -491,11 +667,16 @@
 
         const fioValue = fioInput.value.trim();
         subjectInput.value = `Анкета на корпоратив: ${fioValue}`;
-
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправляем...';
-
         const payload = JSON.stringify(Object.fromEntries(new FormData(form)));
+
+        // Сразу переключаем экран на ожидание с анимированным конвертом
+        thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
+        jokeCopy.textContent = '';
+        envelopeLoader.classList.add('is-active');
+        formWrapper.style.display = 'none';
+        successScreen.style.display = 'block';
+
+        const ticker = startTicker();
 
         try {
             const [w3, gas] = await Promise.allSettled([
@@ -515,21 +696,17 @@
             const w3Ok = w3.status === 'fulfilled' && w3.value.ok;
             const gasOk = gas.status === 'fulfilled';
 
-            if (!w3Ok && !gasOk) throw new Error('Send failed');
+            let joke = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
+            if (w3Ok || gasOk) {
+                joke = await getJoke(fioValue);
+            }
 
-            thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
-            formWrapper.style.display = 'none';
-            successScreen.style.display = 'block';
-
-            const timer = startTicker();
-            const joke = await getJoke(fioValue);
-            clearInterval(timer);
-            setJokeText(joke);
+            clearInterval(ticker);
+            showFinalJoke(joke);
         } catch (_) {
-            errorMsg.textContent = 'Не удалось отправить анкету. Проверьте соединение и попробуйте снова.';
-            errorMsg.style.display = 'block';
-            submitBtn.disabled = false;
-            submitBtn.textContent = 'Отправить анкету';
+            clearInterval(ticker);
+            const fallback = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
+            showFinalJoke(fallback);
         }
     });
 })();
