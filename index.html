@@ -34,23 +34,27 @@
             justify-content: center;
             align-items: center;
             padding: 28px 16px;
-            overflow-x: hidden;
+            overflow-x: clip;
         }
 
         .invite-frame {
             width: 100%;
             max-width: 1120px;
+            min-width: 0;
             background: linear-gradient(180deg, #49141f 0%, #370d16 100%);
             border: 1.5px solid var(--gold);
             padding: 10px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
             position: relative;
+            overflow-x: clip;
         }
 
         .invite-inner {
             border: 1px solid var(--gold-dim);
             padding: 42px 56px 36px;
             position: relative;
+            min-width: 0;
+            max-width: 100%;
         }
 
         .corner {
@@ -121,6 +125,8 @@
 
         .form-group {
             margin-bottom: 20px;
+            min-width: 0;
+            max-width: 100%;
         }
 
         label {
@@ -137,9 +143,12 @@
         }
 
         input[type="text"],
+        select,
         textarea {
             width: 100%;
-            background: var(--input-bg);
+            max-width: 100%;
+            min-width: 0;
+            background-color: var(--input-bg);
             border: 1px solid var(--gold-dim);
             border-radius: 2px;
             padding: 13px 14px;
@@ -147,8 +156,40 @@
             font-family: 'Montserrat', sans-serif;
             font-size: 16px;
             line-height: 1.45;
-            transition: border-color 0.25s, box-shadow 0.25s;
+            transition: border-color 0.25s, box-shadow 0.25s, background-color 0.25s;
             -webkit-appearance: none;
+            appearance: none;
+        }
+
+        select {
+            padding-right: 42px;
+            cursor: pointer;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: rgba(248, 241, 229, 0.45);
+            background-image:
+                linear-gradient(45deg, transparent 50%, var(--gold) 50%),
+                linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+            background-position:
+                calc(100% - 20px) calc(50% - 2px),
+                calc(100% - 14px) calc(50% - 2px);
+            background-size: 6px 6px, 6px 6px;
+            background-repeat: no-repeat;
+        }
+
+        select.has-value {
+            color: var(--cream);
+        }
+
+        select option {
+            background-color: #26070e;
+            color: var(--cream);
+            font-size: 14px;
+        }
+
+        select option[value=""] {
+            color: rgba(248, 241, 229, 0.55);
         }
 
         input[type="text"]::placeholder,
@@ -158,9 +199,11 @@
         }
 
         input[type="text"]:focus,
+        select:focus,
         textarea:focus {
             outline: none;
             border-color: var(--gold);
+            background-color: rgba(34, 7, 13, 0.85);
             box-shadow: 0 0 0 3px rgba(216, 184, 120, 0.15);
         }
 
@@ -251,7 +294,8 @@
             .hero-img-wrap img { max-width: 165px; }
             h1 { font-size: 42px; margin-top: 6px; }
             textarea { min-height: 58px; padding: 11px 12px; }
-            input[type="text"] { padding: 11px 12px; }
+            input[type="text"],
+            select { padding: 11px 34px 11px 12px; }
         }
     </style>
 </head>
@@ -291,19 +335,22 @@
                     <label for="role">Ваша должность <span>*</span></label>
                     <select id="role" name="Должность" required>
                         <option value="" disabled selected>Выберите должность из списка</option>
-                        <option value="Менеджер по продажам">Менеджер по продажам</option>
                         <option value="ГИС-специалист">ГИС-специалист</option>
-                        <option value="Руководитель группы продаж">Руководитель группы продаж</option>
                         <option value="Директор филиала">Директор филиала</option>
                         <option value="Заместитель директора по персоналу">Заместитель директора по персоналу</option>
                         <option value="Заместитель директора по работе с клиентами">Заместитель директора по работе с клиентами</option>
+                        <option value="Ключевой менеджер группы продаж">Ключевой менеджер группы продаж</option>
                         <option value="Менеджер по кадровому учету и администрированию офиса">Менеджер по кадровому учету и администрированию офиса</option>
+                        <option value="Менеджер по продажам">Менеджер по продажам</option>
                         <option value="Региональный тренер">Региональный тренер</option>
+                        <option value="Руководитель группы продаж">Руководитель группы продаж</option>
                         <option value="Сервис-менеджер">Сервис-менеджер</option>
                         <option value="Системный администратор">Системный администратор</option>
                         <option value="Специалист по маркетингу">Специалист по маркетингу</option>
                         <option value="Специалист по обслуживанию офиса">Специалист по обслуживанию офиса</option>
                         <option value="Старший администратор по учету продаж">Старший администратор по учету продаж</option>
+                        <option value="Старший ГИС-специалист">Старший ГИС-специалист</option>
+                        <option value="Старший менеджер группы продаж">Старший менеджер группы продаж</option>
                     </select>
                 </div>
 
@@ -347,7 +394,7 @@
 
 <script>
 (function () {
-    const GAS_URL = 'https://script.google.com/macros/s/AKfycbzzH16Ilf75fyyq9qOz9V1WTJO6rxEkE3hefrMs6imHLnzSN3sBQwIsRRiwoNJAXHO1/exec';
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2sA6SKhWzlQ27e6GWxdJ1FuEsl5K5f0N6oTHvC8G48avUihq_sklVAqAkG9mkiiZ2/exec';
 
     const LOADING_PHRASES = [
         'Ведущий поправляет бабочку и изучает твоё досье...',
@@ -364,6 +411,7 @@
 
     const form = document.getElementById('party-form');
     const fioInput = document.getElementById('fio');
+    const roleSelect = document.getElementById('role');
     const subjectInput = document.getElementById('email-subject');
     const submitBtn = document.getElementById('submit-btn');
     const errorMsg = document.getElementById('error-msg');
@@ -371,6 +419,14 @@
     const successScreen = document.getElementById('success-screen');
     const thankYouTitle = document.getElementById('thank-you-title');
     const aiJokeText = document.getElementById('ai-joke-text');
+
+    if (roleSelect) {
+        const syncSelectState = () => {
+            roleSelect.classList.toggle('has-value', Boolean(roleSelect.value));
+        };
+        syncSelectState();
+        roleSelect.addEventListener('change', syncSelectState);
+    }
 
     const textareas = Array.from(form.querySelectorAll('textarea'));
     function autoResize(el) {
@@ -427,11 +483,11 @@
         e.preventDefault();
         errorMsg.style.display = 'none';
 
-        const inputsAndAreas = Array.from(form.querySelectorAll('input[type="text"], textarea'));
-        const hasEmpty = inputsAndAreas.some(el => el.value.trim() === '');
+        const fields = Array.from(form.querySelectorAll('input[type="text"], select, textarea'));
+        const hasEmpty = fields.some(el => String(el.value || '').trim() === '');
 
         if (hasEmpty) {
-            errorMsg.textContent = 'Пожалуйста, заполните все поля анкеты перед отправкой.';
+            errorMsg.textContent = 'Пожалуйста, заполните все поля и выберите должность перед отправкой.';
             errorMsg.style.display = 'block';
             return;
         }
