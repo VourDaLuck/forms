@@ -241,56 +241,21 @@
             transform: none;
         }
 
-        .success-screen {
-            display: none;
-            text-align: center;
-            padding: 36px 10px;
-        }
-
-        .success-screen h2 {
-            font-family: 'Great Vibes', cursive;
-            font-size: 46px;
-            font-weight: 400;
-            color: var(--gold-bright);
-            margin-bottom: 14px;
-        }
-
-        .ai-joke-box {
-            max-width: 720px;
-            margin: 0 auto 20px;
-            padding: 22px 24px;
-            background: rgba(34, 7, 13, 0.55);
-            border: 1px solid var(--gold-dim);
-            border-radius: 2px;
-            color: var(--cream);
-            font-size: 15px;
-            line-height: 1.65;
-            transition: opacity 0.2s ease;
-        }
-
-        .ai-joke-box.is-fading {
-            opacity: 0.25;
-        }
-
-        /* Анимация полёта конверта во время ожидания ответа */
-        .envelope-loader {
+        /* Экран ожидания с анимацией конверта */
+        .loading-screen {
             display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin-bottom: 14px;
-            color: #E5C786;
-        }
-
-        .envelope-loader.is-active {
-            display: flex;
+            padding: 40px 16px;
+            text-align: center;
+            gap: 20px;
         }
 
         .rocket-stage {
             position: relative;
-            width: 160px;
-            height: 195px;
+            width: 180px;
+            height: 220px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -301,15 +266,15 @@
             z-index: 2;
             transform-origin: center;
             animation: flight-shake 0.06s linear infinite;
-            filter: drop-shadow(0 0 16px rgba(229, 199, 134, 0.45));
+            filter: drop-shadow(0 0 18px rgba(229, 199, 134, 0.45));
         }
 
         .exhaust-stream {
             position: absolute;
-            top: 112px;
+            top: 125px;
             left: 50%;
             width: 120px;
-            height: 95px;
+            height: 115px;
             transform: translateX(-50%);
             z-index: 1;
             pointer-events: none;
@@ -325,39 +290,41 @@
             animation: fly-down 0.3s linear infinite;
         }
 
-        .streak.s1 { left: 16%; height: 30px; animation-delay: 0s; }
-        .streak.s2 { left: 26%; height: 36px; animation-delay: 0.12s; }
-        .streak.s3 { left: 36%; height: 24px; animation-delay: 0.24s; }
-        .streak.s4 { left: 46%; height: 42px; animation-delay: 0.06s; }
-        .streak.s5 { left: 54%; height: 32px; animation-delay: 0.18s; }
-        .streak.s6 { left: 64%; height: 38px; animation-delay: 0.27s; }
-        .streak.s7 { left: 74%; height: 26px; animation-delay: 0.09s; }
-        .streak.s8 { left: 84%; height: 34px; animation-delay: 0.21s; }
+        .streak.s1 { left: 16%; height: 34px; animation-delay: 0s; }
+        .streak.s2 { left: 26%; height: 42px; animation-delay: 0.12s; }
+        .streak.s3 { left: 36%; height: 28px; animation-delay: 0.24s; }
+        .streak.s4 { left: 46%; height: 48px; animation-delay: 0.06s; }
+        .streak.s5 { left: 54%; height: 36px; animation-delay: 0.18s; }
+        .streak.s6 { left: 64%; height: 44px; animation-delay: 0.27s; }
+        .streak.s7 { left: 74%; height: 30px; animation-delay: 0.09s; }
+        .streak.s8 { left: 84%; height: 38px; animation-delay: 0.21s; }
 
         .star {
             position: absolute;
-            top: 4px;
+            top: 5px;
             color: #F3D999;
-            font-size: 13px;
+            font-size: 14px;
             opacity: 0;
             text-shadow: 0 0 8px rgba(243, 217, 153, 0.85);
             animation: star-fall 0.4s ease-out infinite;
         }
 
-        .star.st1 { left: 14%; font-size: 15px; animation-delay: 0.02s; --drift: -20px; }
-        .star.st2 { left: 24%; font-size: 11px; animation-delay: 0.18s; --drift: -12px; }
-        .star.st3 { left: 35%; font-size: 14px; animation-delay: 0.31s; --drift: -7px; }
-        .star.st4 { left: 45%; font-size: 16px; animation-delay: 0.08s; --drift: -2px; }
-        .star.st5 { left: 55%; font-size: 12px; animation-delay: 0.24s; --drift: 5px; }
-        .star.st6 { left: 66%; font-size: 15px; animation-delay: 0.14s; --drift: 11px; }
-        .star.st7 { left: 76%; font-size: 11px; animation-delay: 0.35s; --drift: 16px; }
-        .star.st8 { left: 86%; font-size: 14px; animation-delay: 0.21s; --drift: 22px; }
+        .star.st1 { left: 14%; font-size: 16px; animation-delay: 0.02s; --drift: -22px; }
+        .star.st2 { left: 24%; font-size: 12px; animation-delay: 0.18s; --drift: -14px; }
+        .star.st3 { left: 35%; font-size: 15px; animation-delay: 0.31s; --drift: -8px; }
+        .star.st4 { left: 45%; font-size: 18px; animation-delay: 0.08s; --drift: -3px; }
+        .star.st5 { left: 55%; font-size: 13px; animation-delay: 0.24s; --drift: 5px; }
+        .star.st6 { left: 66%; font-size: 17px; animation-delay: 0.14s; --drift: 12px; }
+        .star.st7 { left: 76%; font-size: 11px; animation-delay: 0.35s; --drift: 18px; }
+        .star.st8 { left: 86%; font-size: 15px; animation-delay: 0.21s; --drift: 24px; }
 
         .loader-text {
-            font-size: 15px;
-            letter-spacing: 0.3px;
-            color: var(--gold-bright);
+            font-size: 16px;
+            letter-spacing: 0.35px;
+            color: #E5C786;
             margin: 0;
+            line-height: 1.5;
+            transition: opacity 0.2s ease;
             animation: pulse-text 1.8s ease-in-out infinite;
         }
 
@@ -378,7 +345,7 @@
                 opacity: 0.95;
             }
             100% {
-                transform: translateY(68px) scaleY(1.25);
+                transform: translateY(80px) scaleY(1.25);
                 opacity: 0;
             }
         }
@@ -392,7 +359,7 @@
                 opacity: 1;
             }
             100% {
-                transform: translate(var(--drift, 0px), 78px) scale(1.1) rotate(160deg);
+                transform: translate(var(--drift, 0px), 90px) scale(1.1) rotate(160deg);
                 opacity: 0;
             }
         }
@@ -400,6 +367,32 @@
         @keyframes pulse-text {
             0%, 100% { opacity: 0.7; }
             50% { opacity: 1; }
+        }
+
+        .success-screen {
+            display: none;
+            text-align: center;
+            padding: 36px 10px;
+        }
+
+        .success-screen h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 46px;
+            font-weight: 400;
+            color: var(--gold-bright);
+            margin-bottom: 14px;
+        }
+
+        .ai-joke-box {
+            max-width: 720px;
+            margin: 0 auto 20px;
+            padding: 18px 22px;
+            background: rgba(34, 7, 13, 0.55);
+            border: 1px solid var(--gold-dim);
+            border-radius: 2px;
+            color: var(--cream);
+            font-size: 15px;
+            line-height: 1.65;
         }
 
         .success-screen p.sub-note {
@@ -426,9 +419,9 @@
             textarea { min-height: 58px; padding: 11px 12px; }
             input[type="text"],
             select { padding: 11px 34px 11px 12px; }
-            .rocket-stage { width: 140px; height: 170px; }
-            .gold-envelope svg { width: 96px; height: 96px; }
-            .exhaust-stream { top: 96px; height: 80px; }
+            .rocket-stage { width: 150px; height: 185px; }
+            .gold-envelope svg { width: 98px; height: 98px; }
+            .exhaust-stream { top: 102px; height: 88px; }
         }
     </style>
 </head>
@@ -517,41 +510,40 @@
             </form>
         </div>
 
+        <div class="loading-screen" id="loading-screen">
+            <div class="rocket-stage">
+                <div class="gold-envelope">
+                    <svg viewBox="0 0 64 64" width="116" height="116" fill="none" stroke="#E5C786" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="6" y="14" width="52" height="36" rx="4" fill="#361215" />
+                        <polyline points="6,16 32,36 58,16" />
+                    </svg>
+                </div>
+                <div class="exhaust-stream">
+                    <span class="streak s1"></span>
+                    <span class="streak s2"></span>
+                    <span class="streak s3"></span>
+                    <span class="streak s4"></span>
+                    <span class="streak s5"></span>
+                    <span class="streak s6"></span>
+                    <span class="streak s7"></span>
+                    <span class="streak s8"></span>
+
+                    <span class="star st1">✦</span>
+                    <span class="star st2">★</span>
+                    <span class="star st3">✦</span>
+                    <span class="star st4">✧</span>
+                    <span class="star st5">✦</span>
+                    <span class="star st6">★</span>
+                    <span class="star st7">✧</span>
+                    <span class="star st8">✦</span>
+                </div>
+            </div>
+            <p class="loader-text" id="loader-status-text">Отправляем анкету в штаб праздника…</p>
+        </div>
+
         <div class="success-screen" id="success-screen">
             <h2 id="thank-you-title">Спасибо!</h2>
-            <div class="ai-joke-box" id="ai-joke-text">
-                <div class="envelope-loader" id="envelope-loader">
-                    <div class="rocket-stage">
-                        <div class="gold-envelope">
-                            <svg viewBox="0 0 64 64" width="112" height="112" fill="none" stroke="#E5C786" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                <rect x="6" y="14" width="52" height="36" rx="4" fill="#361215" />
-                                <polyline points="6,16 32,36 58,16" />
-                            </svg>
-                        </div>
-                        <div class="exhaust-stream">
-                            <span class="streak s1"></span>
-                            <span class="streak s2"></span>
-                            <span class="streak s3"></span>
-                            <span class="streak s4"></span>
-                            <span class="streak s5"></span>
-                            <span class="streak s6"></span>
-                            <span class="streak s7"></span>
-                            <span class="streak s8"></span>
-
-                            <span class="star st1">✦</span>
-                            <span class="star st2">★</span>
-                            <span class="star st3">✦</span>
-                            <span class="star st4">✧</span>
-                            <span class="star st5">✦</span>
-                            <span class="star st6">★</span>
-                            <span class="star st7">✧</span>
-                            <span class="star st8">✦</span>
-                        </div>
-                    </div>
-                    <p class="loader-text" id="loader-status-text">Отправляем анкету в штаб праздника…</p>
-                </div>
-                <span id="joke-copy"></span>
-            </div>
+            <div class="ai-joke-box" id="ai-joke-text"></div>
             <p class="sub-note">Ваша анкета успешно отправлена. До встречи на празднике!</p>
         </div>
     </div>
@@ -578,15 +570,13 @@
     const fioInput = document.getElementById('fio');
     const roleSelect = document.getElementById('role');
     const subjectInput = document.getElementById('email-subject');
-    const submitBtn = document.getElementById('submit-btn');
     const errorMsg = document.getElementById('error-msg');
     const formWrapper = document.getElementById('form-wrapper');
+    const loadingScreen = document.getElementById('loading-screen');
     const successScreen = document.getElementById('success-screen');
     const thankYouTitle = document.getElementById('thank-you-title');
     const aiJokeText = document.getElementById('ai-joke-text');
-    const envelopeLoader = document.getElementById('envelope-loader');
     const loaderStatusText = document.getElementById('loader-status-text');
-    const jokeCopy = document.getElementById('joke-copy');
 
     if (roleSelect) {
         const syncSelectState = () => {
@@ -617,15 +607,6 @@
                 loaderStatusText.style.opacity = '1';
             }, 130);
         }, 1400);
-    }
-
-    function showFinalJoke(text) {
-        aiJokeText.classList.add('is-fading');
-        setTimeout(() => {
-            envelopeLoader.classList.remove('is-active');
-            jokeCopy.textContent = text;
-            aiJokeText.classList.remove('is-fading');
-        }, 160);
     }
 
     function fetchTimeout(url, opts = {}, ms = 6000) {
@@ -669,12 +650,11 @@
         subjectInput.value = `Анкета на корпоратив: ${fioValue}`;
         const payload = JSON.stringify(Object.fromEntries(new FormData(form)));
 
-        // Сразу переключаем экран на ожидание с анимированным конвертом
-        thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
-        jokeCopy.textContent = '';
-        envelopeLoader.classList.add('is-active');
+        // Мгновенно переключаем форму на экран с анимированным конвертом
         formWrapper.style.display = 'none';
-        successScreen.style.display = 'block';
+        successScreen.style.display = 'none';
+        loadingScreen.style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
 
         const ticker = startTicker();
 
@@ -702,11 +682,16 @@
             }
 
             clearInterval(ticker);
-            showFinalJoke(joke);
+            thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
+            aiJokeText.textContent = joke;
+            loadingScreen.style.display = 'none';
+            successScreen.style.display = 'block';
         } catch (_) {
             clearInterval(ticker);
-            const fallback = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
-            showFinalJoke(fallback);
+            thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
+            aiJokeText.textContent = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
+            loadingScreen.style.display = 'none';
+            successScreen.style.display = 'block';
         }
     });
 })();
