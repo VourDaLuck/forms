@@ -446,6 +446,151 @@
             submitBtn.textContent = 'Отправить анкету';
         }
     });
+<script>
+    const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2sA6SKhWzlQ27e6GWxdJ1FuEsl5K5f0N6oTHvC8G48avUihq_sklVAqAkG9mkiiZ2/exec';
+
+    const LOADING_PHRASES = [
+        'Ведущий поправляет бабочку и изучает твоё досье...',
+        'Листаю анкету, сверяю должность и готовлю колкий заход...',
+        'Астраханский штаб проверяет твои ответы на прочность — ещё секунду...',
+        'Подбираю шутку так, чтобы даже соседний столик улыбнулся...'
+    ];
+
+    const LOCAL_FALLBACKS = [
+        'Астраханский филиал 2ГИС на связи: маршрут вечера проложен, ждём на празднике!',
+        'Судя по анкете, в Астрахани этот корпоратив запомнят надолго. Главное — не сбиться с курса!',
+        'Свои люди из астраханского 2ГИС всегда знают, где веселее. До встречи на празднике!'
+    ];
+
+    const form = document.getElementById('party-form');
+    const fioInput = document.getElementById('fio');
+    const subjectInput = document.getElementById('email-subject');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorMsg = document.getElementById('error-msg');
+    const formWrapper = document.getElementById('form-wrapper');
+    const successScreen = document.getElementById('success-screen');
+    const thankYouTitle = document.getElementById('thank-you-title');
+    const aiJokeText = document.getElementById('ai-joke-text');
+
+    const textareas = Array.from(form.querySelectorAll('textarea'));
+    function autoResize(el) {
+        el.style.height = 'auto';
+        el.style.height = `${el.scrollHeight}px`;
+    }
+    textareas.forEach(ta => {
+        autoResize(ta);
+        ta.addEventListener('input', () => autoResize(ta));
+    });
+
+    function setJokeTextSmoothly(newText) {
+        aiJokeText.classList.add('is-fading');
+        setTimeout(() => {
+            aiJokeText.textContent = newText;
+            aiJokeText.classList.remove('is-fading');
+        }, 160);
+    }
+
+    function startLoadingTicker() {
+        let idx = 0;
+        aiJokeText.textContent = LOADING_PHRASES[0];
+        return setInterval(() => {
+            idx = (idx + 1) % LOADING_PHRASES.length;
+            setJokeTextSmoothly(LOADING_PHRASES[idx]);
+        }, 1200);
+    }
+
+    async function fetchJokeFromGas(fio) {
+        const fallback = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
+        for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+                const url = `${GAS_URL}?fio=${encodeURIComponent(fio)}&t=${Date.now()}`;
+                const resp = await fetch(url, { method: 'GET' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data && data.joke) {
+                        if (data.cached || attempt === 2) {
+                            return String(data.joke);
+                        }
+                    }
+                }
+            } catch (err) {
+                if (attempt === 2) return fallback;
+            }
+            await new Promise(r => setTimeout(r, 1200));
+        }
+        return fallback;
+    }
+
+    form.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        errorMsg.style.display = 'none';
+
+        const inputsAndAreas = Array.from(form.querySelectorAll('input[type="text"], textarea'));
+        const hasEmptyField = inputsAndAreas.some(el => el.value.trim() === '');
+
+        if (hasEmptyField) {
+            errorMsg.textContent = 'Пожалуйста, заполните все поля анкеты перед отправкой.';
+            errorMsg.style.display = 'block';
+            return;
+        }
+
+        const fioValue = fioInput.value.trim();
+        subjectInput.value = `Анкета на корпоратив: ${fioValue}`;
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправляем...';
+
+        const formData = new FormData(form);
+        const object = Object.fromEntries(formData);
+        const json = JSON.stringify(object);
+
+        try {
+            const [web3Result, gasResult] = await Promise.allSettled([
+                fetch('https://api.web3forms.com/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: json
+                }),
+                fetch(GAS_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'text/plain;charset=utf-8'
+                    },
+                    body: json
+                })
+            ]);
+
+            let web3Ok = false;
+            if (web3Result.status === 'fulfilled' && web3Result.value.status === 200) {
+                const resJson = await web3Result.value.json();
+                web3Ok = Boolean(resJson.success !== false);
+            }
+
+            const gasSent = gasResult.status === 'fulfilled';
+
+            if (web3Ok || gasSent) {
+                thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
+                formWrapper.style.display = 'none';
+                successScreen.style.display = 'block';
+
+                const tickerId = startLoadingTicker();
+                const joke = await fetchJokeFromGas(fioValue);
+                clearInterval(tickerId);
+                setJokeTextSmoothly(joke);
+            } else {
+                throw new Error('Ошибка отправки');
+            }
+        } catch (error) {
+            errorMsg.textContent = 'Не удалось отправить анкету. Проверьте соединение и попробуйте снова.';
+            errorMsg.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Отправить анкету';
+        }
+    });
 </script>
 
 </body>
