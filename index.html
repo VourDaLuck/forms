@@ -283,6 +283,11 @@
                 </div>
 
                 <div class="form-group">
+                    <label for="role">Ваша должность <span>*</span></label>
+                    <input type="text" id="role" name="Должность" required enterkeyhint="next" autocomplete="organization-title" placeholder="Например: специалист отдела производства, аналитик, руководитель">
+                </div>
+
+                <div class="form-group">
                     <label for="q1">1. Какие напитки вы предпочитаете на вечере? <span>*</span></label>
                     <textarea id="q1" name="1. Предпочтения по напиткам" rows="1" required enterkeyhint="next" placeholder="Например: игристое, сухое красное, виски или безалкогольные напитки"></textarea>
                 </div>
@@ -352,15 +357,24 @@
 
     async function fetchJokeFromGas(fio) {
         const fallback = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
-        try {
-            const url = `${GAS_URL}?fio=${encodeURIComponent(fio)}&t=${Date.now()}`;
-            const resp = await fetch(url, { method: 'GET' });
-            if (!resp.ok) return fallback;
-            const data = await resp.json();
-            return (data && data.joke) ? String(data.joke) : fallback;
-        } catch (err) {
-            return fallback;
+        for (let attempt = 0; attempt < 3; attempt++) {
+            try {
+                const url = `${GAS_URL}?fio=${encodeURIComponent(fio)}&t=${Date.now()}`;
+                const resp = await fetch(url, { method: 'GET' });
+                if (resp.ok) {
+                    const data = await resp.json();
+                    if (data && data.joke) {
+                        if (data.cached || attempt === 2) {
+                            return String(data.joke);
+                        }
+                    }
+                }
+            } catch (err) {
+                if (attempt === 2) return fallback;
+            }
+            await new Promise(r => setTimeout(r, 1200));
         }
+        return fallback;
     }
 
     form.addEventListener('submit', async function(e) {
@@ -416,7 +430,7 @@
 
             if (web3Ok || gasSent) {
                 thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
-                aiJokeText.textContent = 'Подбираю персональную реплику под твои ответы...';
+                aiJokeText.textContent = 'Подбираю персональную реплику под твою должность и ответы...';
                 formWrapper.style.display = 'none';
                 successScreen.style.display = 'block';
 
