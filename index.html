@@ -209,12 +209,24 @@
             font-size: 46px;
             font-weight: 400;
             color: var(--gold-bright);
-            margin-bottom: 12px;
+            margin-bottom: 14px;
         }
 
-        .success-screen p {
-            color: var(--cream-muted);
+        .ai-joke-box {
+            max-width: 720px;
+            margin: 0 auto 20px;
+            padding: 18px 22px;
+            background: rgba(34, 7, 13, 0.55);
+            border: 1px solid var(--gold-dim);
+            border-radius: 2px;
+            color: var(--cream);
             font-size: 15px;
+            line-height: 1.65;
+        }
+
+        .success-screen p.sub-note {
+            color: var(--cream-muted);
+            font-size: 14px;
             line-height: 1.6;
         }
 
@@ -302,13 +314,21 @@
 
         <div class="success-screen" id="success-screen">
             <h2 id="thank-you-title">Спасибо!</h2>
-            <p>Ваша анкета успешно отправлена.<br>До встречи на празднике!</p>
+            <div class="ai-joke-box" id="ai-joke-text">Анкета принята и подшита в дело. На танцполе сверять будем по факту!</div>
+            <p class="sub-note">Ваша анкета успешно отправлена. До встречи на празднике!</p>
         </div>
     </div>
 </div>
 
 <script>
     const GAS_URL = 'https://script.google.com/macros/s/AKfycbz2sA6SKhWzlQ27e6GWxdJ1FuEsl5K5f0N6oTHvC8G48avUihq_sklVAqAkG9mkiiZ2/exec';
+
+    const LOCAL_FALLBACKS = [
+        'Анкета принята и подшита в дело. На танцполе сверять будем по факту!',
+        'Судя по ответам, вечер обещает быть легендарным. Охрана уже предупреждена.',
+        'Все пожелания записаны. Если что-то пойдет не по плану — виноват прошлогодний код.',
+        'Заявка на отличный корпоратив одобрена. Осталось дожить до праздника!'
+    ];
 
     const form = document.getElementById('party-form');
     const fioInput = document.getElementById('fio');
@@ -318,6 +338,7 @@
     const formWrapper = document.getElementById('form-wrapper');
     const successScreen = document.getElementById('success-screen');
     const thankYouTitle = document.getElementById('thank-you-title');
+    const aiJokeText = document.getElementById('ai-joke-text');
 
     const textareas = Array.from(form.querySelectorAll('textarea'));
     function autoResize(el) {
@@ -328,6 +349,19 @@
         autoResize(ta);
         ta.addEventListener('input', () => autoResize(ta));
     });
+
+    async function fetchJokeFromGas(fio) {
+        const fallback = LOCAL_FALLBACKS[Math.floor(Math.random() * LOCAL_FALLBACKS.length)];
+        try {
+            const url = `${GAS_URL}?fio=${encodeURIComponent(fio)}&t=${Date.now()}`;
+            const resp = await fetch(url, { method: 'GET' });
+            if (!resp.ok) return fallback;
+            const data = await resp.json();
+            return (data && data.joke) ? String(data.joke) : fallback;
+        } catch (err) {
+            return fallback;
+        }
+    }
 
     form.addEventListener('submit', async function(e) {
         e.preventDefault();
@@ -382,8 +416,12 @@
 
             if (web3Ok || gasSent) {
                 thankYouTitle.textContent = `Спасибо, ${fioValue}!`;
+                aiJokeText.textContent = 'Подбираю персональную реплику под твои ответы...';
                 formWrapper.style.display = 'none';
                 successScreen.style.display = 'block';
+
+                const joke = await fetchJokeFromGas(fioValue);
+                aiJokeText.textContent = joke;
             } else {
                 throw new Error('Ошибка отправки');
             }
