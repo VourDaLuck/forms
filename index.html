@@ -208,7 +208,7 @@
         }
 
         textarea {
-            min-height: 72px;
+            min-height: 68px;
             resize: none;
             overflow: hidden;
         }
@@ -481,28 +481,73 @@
                 </div>
 
                 <div class="form-group">
-                    <label for="q1">1. Какие напитки вы предпочитаете на вечере? <span>*</span></label>
-                    <textarea id="q1" name="1. Предпочтения по напиткам" rows="1" required enterkeyhint="next" placeholder="Например: игристое, сухое красное, виски или безалкогольные напитки"></textarea>
+                    <label for="q1">1. Сколько тебе лет <span>*</span></label>
+                    <input type="text" id="q1" name="1. Сколько тебе лет" required enterkeyhint="next" inputmode="numeric" placeholder="Например: 27">
                 </div>
 
                 <div class="form-group">
-                    <label for="q2">2. Есть ли аллергия или ограничения в еде? <span>*</span></label>
-                    <textarea id="q2" name="2. Аллергии и ограничения в еде" rows="1" required enterkeyhint="next" placeholder="Например: ограничений нет / аллергия на цитрусовые"></textarea>
+                    <label for="q2">2. Сколько работаешь в компании <span>*</span></label>
+                    <input type="text" id="q2" name="2. Сколько работаешь в компании" required enterkeyhint="next" placeholder="Например: 2 года или 8 месяцев">
                 </div>
 
                 <div class="form-group">
-                    <label for="q3">3. Какой трек обязательно должен прозвучать на танцполе? <span>*</span></label>
-                    <textarea id="q3" name="3. Трек на танцпол" rows="1" required enterkeyhint="next" placeholder="Исполнитель и название композиции"></textarea>
+                    <label for="q3">3. Кем хотел стать в детстве <span>*</span></label>
+                    <textarea id="q3" name="3. Кем хотел стать в детстве" rows="1" required enterkeyhint="next" placeholder="Космонавтом, архитектором, тренером..."></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="q4">4. Ваше главное достижение или рабочий мем этого года? <span>*</span></label>
-                    <textarea id="q4" name="4. Достижение или мем года" rows="1" required enterkeyhint="next" placeholder="Пару слов для праздничной программы"></textarea>
+                    <label for="q4">4. Твои таланты и умения (вокал, спорт, танцы и т. д.) <span>*</span></label>
+                    <textarea id="q4" name="4. Твои таланты и умения" rows="1" required enterkeyhint="next" placeholder="Чем удивишь на вечере?"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label for="q5">5. Пожелание коллегам на грядущий год: <span>*</span></label>
-                    <textarea id="q5" name="5. Пожелание коллегам" rows="1" required enterkeyhint="done" placeholder="Теплые слова или тост"></textarea>
+                    <label for="q5">5. Любопытный правдивый факт о себе (могу, сесть на шпагат, достаю языком до носа и т. д.) <span>*</span></label>
+                    <textarea id="q5" name="5. Любопытный правдивый факт о себе" rows="1" required enterkeyhint="next" placeholder="Только правда — ведущий проверит"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q6">6. Один трек, который точно нужно включить на дискотеке <span>*</span></label>
+                    <textarea id="q6" name="6. Один трек для дискотеки" rows="1" required enterkeyhint="next" placeholder="Исполнитель и название композиции"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q7">7. Примечательный факт/-ы из жизни филиала <span>*</span></label>
+                    <textarea id="q7" name="7. Примечательные факты из жизни филиала" rows="1" required enterkeyhint="next" placeholder="Запомнившиеся истории и события астраханского филиала"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q8">8. "Гимн" нашего филиала по твоему мнению <span>*</span></label>
+                    <textarea id="q8" name="8. Гимн нашего филиала" rows="1" required enterkeyhint="next" placeholder="Какая песня или строчка лучше всего описывает наш филиал?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q9">9. Кто зарабатывает больше всех в филиале <span>*</span></label>
+                    <textarea id="q9" name="9. Кто зарабатывает больше всех в филиале" rows="1" required enterkeyhint="next" placeholder="Имя, роль или дерзкая гипотеза"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q10">10. Какое правило ты бы добавил в Устав работы филиала <span>*</span></label>
+                    <textarea id="q10" name="10. Новое правило в Устав работы филиала" rows="1" required enterkeyhint="next" placeholder="Например: запрет на созвоны раньше 10:00"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q11">11. Самое популярное слово/фраза у Коллег на работе <span>*</span></label>
+                    <textarea id="q11" name="11. Самое популярное слово или фраза у коллег" rows="1" required enterkeyhint="next" placeholder="Коронное словечко офиса"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q12">12. Напиши факт про Директора <span>*</span></label>
+                    <textarea id="q12" name="12. Факт про Директора" rows="1" required enterkeyhint="next" placeholder="Любопытный или забавный факт"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q13">13. С каким животным или известным персонажем ассоциируется Директор <span>*</span></label>
+                    <textarea id="q13" name="13. Животное или персонаж — ассоциация с Директором" rows="1" required enterkeyhint="next" placeholder="Персонаж кино, книг, игр или животное"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="q14">14. Какая крылатая фраза Директора мотивирует тебя в работе <span>*</span></label>
+                    <textarea id="q14" name="14. Крылатая фраза Директора" rows="1" required enterkeyhint="done" placeholder="Цитата или фирменный оборот"></textarea>
                 </div>
 
                 <button type="submit" id="submit-btn">Отправить анкету</button>
